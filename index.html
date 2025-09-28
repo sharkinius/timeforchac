@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фейк загрузка</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #111;
+      color: #fff;
+    }
+    #startBtn {
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff6f61;
+      color: #fff;
+    }
+    #progressContainer {
+      width: 80%;
+      background: #333;
+      margin: 50px auto;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 30px;
+      display: none;
+    }
+    #progressBar {
+      height: 100%;
+      width: 0%;
+      background: #4caf50;
+      text-align: center;
+      line-height: 30px;
+      color: #fff;
+    }
+    #message {
+      font-size: 2rem;
+      margin-top: 50px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Фейк загрузка</h1>
+<button id="startBtn">Старт</button>
+
+<div id="progressContainer">
+  <div id="progressBar">0%</div>
+</div>
+
+<div id="message">О, ты жив?</div>
+
+<script>
+const startBtn = document.getElementById('startBtn');
+const progressContainer = document.getElementById('progressContainer');
+const progressBar = document.getElementById('progressBar');
+const message = document.getElementById('message');
+
+startBtn.addEventListener('click', () => {
+  startBtn.style.display = 'none';
+  progressContainer.style.display = 'block';
+
+  let progress = 0;
+
+  function updateProgress() {
+    if (progress < 100) {
+      progress++;
+      progressBar.style.width = progress + '%';
+      progressBar.textContent = progress + '%';
+      // 1% = 600 секунд = 600000 мс
+      setTimeout(updateProgress, 600000); 
+    } else {
+      progressContainer.style.display = 'none';
+      message.style.display = 'block';
+    }
+  }
+
+  updateProgress();
+});
+</script>
+
+</body>
+</html>
